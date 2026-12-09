@@ -107,15 +107,15 @@ export default function ProTier() {
               style={{
                 fontSize: "0.75rem",
                 letterSpacing: "3px",
-                color: "#00ff41cc",
+                color: "#00ff41",
               }}
             >
               PRO FEATURES
             </div>
             <div
               style={{
-                fontSize: "0.55rem",
-                color: "#00ff4155",
+                fontSize: "0.62rem",
+                color: "#38d968",
                 letterSpacing: "2px",
               }}
             >
@@ -134,23 +134,25 @@ export default function ProTier() {
           }}
         >
           {PRO_FEATURES.map((feat, i) => (
-            <motion.div
+            <motion.button
+              type="button"
               key={feat.name}
               initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 0.5, y: 0 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: i * 0.08 }}
               onClick={() => setModalOpen(true)}
               style={{
+                textAlign: "left",
+                fontFamily: "monospace",
                 padding: "0.75rem 1rem",
-                border: "1px solid #00ff4115",
-                background: "#00ff4105",
+                border: "1px solid #24cc5266",
+                background: "#0a0a0a",
                 cursor: "pointer",
-                filter: "grayscale(0.6)",
                 transition: "all 0.2s",
                 position: "relative",
                 overflow: "hidden",
               }}
-              whileHover={{ opacity: 0.7, filter: "grayscale(0.3)" }}
+              whileHover={{ scale: 1.01 }}
             >
               {/* Lock overlay */}
               <div
@@ -158,10 +160,10 @@ export default function ProTier() {
                   position: "absolute",
                   top: "0.4rem",
                   right: "0.4rem",
-                  fontSize: "0.45rem",
+                  fontSize: "0.58rem",
                   padding: "0.1rem 0.35rem",
-                  border: "1px solid #ff660044",
-                  color: "#ff660088",
+                  border: "1px solid #ffaa33",
+                  color: "#ffaa33",
                   letterSpacing: "1px",
                 }}
               >
@@ -169,36 +171,38 @@ export default function ProTier() {
               </div>
               <div
                 style={{
-                  fontSize: "0.68rem",
-                  color: "#00ff4188",
+                  fontSize: "0.72rem",
+                  color: "#38d968",
                   marginBottom: "0.3rem",
-                  paddingRight: "4rem",
+                  paddingRight: "5rem",
                 }}
               >
                 {feat.name}
               </div>
               <div
                 style={{
-                  fontSize: "0.55rem",
-                  color: "#00ff4144",
+                  fontSize: "0.62rem",
+                  color: "#d4d4d8",
                   lineHeight: "1.5",
                 }}
               >
                 {feat.description}
               </div>
-            </motion.div>
+            </motion.button>
           ))}
         </div>
 
         {/* Upgrade CTA */}
         <button
+          type="button"
           onClick={() => setModalOpen(true)}
           style={{
             width: "100%",
             padding: "0.75rem",
+            minHeight: "44px",
             background: "transparent",
-            border: "1px solid #ff660044",
-            color: "#ff6600",
+            border: "1px solid #ffaa33",
+            color: "#ffaa33",
             fontFamily: "monospace",
             fontSize: "0.72rem",
             letterSpacing: "3px",
@@ -256,9 +260,9 @@ export default function ProTier() {
               <div style={{ textAlign: "center", marginBottom: "1.5rem" }}>
                 <div
                   style={{
-                    fontSize: "0.55rem",
+                    fontSize: "0.62rem",
                     letterSpacing: "4px",
-                    color: "#ff660066",
+                    color: "#ffaa33",
                     marginBottom: "0.5rem",
                   }}
                 >
@@ -269,7 +273,6 @@ export default function ProTier() {
                     fontSize: "1.2rem",
                     color: "#00ff41",
                     letterSpacing: "3px",
-                    textShadow: "0 0 10px #00ff4144",
                     marginBottom: "0.5rem",
                   }}
                 >
@@ -291,16 +294,16 @@ export default function ProTier() {
                     key={plan.name}
                     style={{
                       padding: "1.25rem 1rem",
-                      border: `1px solid ${plan.highlight ? "#00ff4144" : "#00ff4118"}`,
+                      border: `1px solid ${plan.highlight ? "#00ff41" : "#24cc52"}`,
                       background: plan.highlight ? "#00ff4108" : "transparent",
                       textAlign: "center",
                     }}
                   >
                     <div
                       style={{
-                        fontSize: "0.6rem",
+                        fontSize: "0.68rem",
                         letterSpacing: "3px",
-                        color: plan.highlight ? "#00ff41cc" : "#00ff4177",
+                        color: plan.highlight ? "#00ff41" : "#38d968",
                         marginBottom: "0.5rem",
                       }}
                     >
@@ -310,8 +313,7 @@ export default function ProTier() {
                       style={{
                         fontSize: "1.5rem",
                         fontFamily: "monospace",
-                        color: plan.highlight ? "#00ff41" : "#00ff4188",
-                        textShadow: plan.highlight ? "0 0 8px #00ff4133" : "none",
+                        color: plan.highlight ? "#00ff41" : "#38d968",
                         marginBottom: "0.75rem",
                       }}
                     >
@@ -321,10 +323,10 @@ export default function ProTier() {
                       <div
                         key={j}
                         style={{
-                          fontSize: "0.55rem",
-                          color: "#00ff4177",
+                          fontSize: "0.62rem",
+                          color: "#d4d4d8",
                           padding: "0.2rem 0",
-                          borderBottom: "1px solid #00ff410a",
+                          borderBottom: "1px solid #00ff4122",
                         }}
                       >
                         &#x2713; {f}
@@ -339,15 +341,15 @@ export default function ProTier() {
                 style={{
                   textAlign: "center",
                   padding: "1rem",
-                  border: "1px solid #ff660033",
-                  background: "#ff660008",
+                  border: "1px solid #ffaa33",
+                  background: "#120d00",
                   marginBottom: "1rem",
                 }}
               >
                 <div
                   style={{
                     fontSize: "0.8rem",
-                    color: "#ff6600",
+                    color: "#ffaa33",
                     letterSpacing: "2px",
                     marginBottom: "0.3rem",
                   }}
@@ -356,8 +358,8 @@ export default function ProTier() {
                 </div>
                 <div
                   style={{
-                    fontSize: "0.6rem",
-                    color: "#ff660088",
+                    fontSize: "0.65rem",
+                    color: "#d4d4d8",
                     lineHeight: "1.6",
                   }}
                 >
@@ -368,15 +370,17 @@ export default function ProTier() {
 
               {/* Close button */}
               <button
+                type="button"
                 onClick={() => setModalOpen(false)}
                 style={{
                   width: "100%",
                   padding: "0.6rem",
+                  minHeight: "44px",
                   background: "transparent",
-                  border: "1px solid #00ff4133",
-                  color: "#00ff4188",
+                  border: "1px solid #00ff41",
+                  color: "#00ff41",
                   fontFamily: "monospace",
-                  fontSize: "0.65rem",
+                  fontSize: "0.68rem",
                   letterSpacing: "2px",
                   cursor: "pointer",
                 }}

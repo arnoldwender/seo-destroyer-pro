@@ -1,24 +1,11 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { CliModeContext, useCliMode } from "../lib/cliModeContext";
 
 /* ─────────────────────────────────────────────
    CLI Mode Context & Toggle
    Provides a global toggle that switches the
    entire UI to a terminal/CLI aesthetic.
    ───────────────────────────────────────────── */
-
-interface CliModeContextType {
-  cliMode: boolean;
-  toggleCliMode: () => void;
-}
-
-const CliModeContext = createContext<CliModeContextType>({
-  cliMode: false,
-  toggleCliMode: () => {},
-});
-
-export function useCliMode() {
-  return useContext(CliModeContext);
-}
 
 export function CliModeProvider({ children }: { children: ReactNode }) {
   const [cliMode, setCliMode] = useState(false);
@@ -37,15 +24,17 @@ export function CliModeToggle() {
 
   return (
     <button
+      type="button"
       onClick={toggleCliMode}
       style={{
         marginTop: "0.4rem",
         background: cliMode ? "#00ff4118" : "transparent",
-        border: `1px solid ${cliMode ? "#00ff4144" : "#00ff4133"}`,
-        color: cliMode ? "#00ff41cc" : "#00ff4166",
+        border: `1px solid ${cliMode ? "#00ff41" : "#24cc52"}`,
+        color: cliMode ? "#00ff41" : "#38d968",
         fontFamily: "monospace",
-        fontSize: "0.6rem",
-        padding: "0.3rem 0.6rem",
+        fontSize: "0.68rem",
+        padding: "0.4rem 0.75rem",
+        minHeight: "44px",
         cursor: "pointer",
         letterSpacing: "2px",
         transition: "all 0.15s",
@@ -91,7 +80,7 @@ export function CliSection({
           gap: "0.4rem",
         }}
       >
-        <span style={{ color: "#00ff4188" }}>seo-destroyer $</span>
+        <span style={{ color: "#38d968" }}>seo-destroyer $</span>
         <span style={{ color: "#00ff41" }}>{command}</span>
         <span
           style={{
