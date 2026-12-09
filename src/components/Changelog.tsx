@@ -19,7 +19,7 @@ const CHANGELOG: ChangelogEntry[] = [
     version: "v6.6.6",
     date: "2026-04-01",
     tag: "LATEST",
-    tagColor: "#ff0033",
+    tagColor: "#ff7a7a",
     notes: [
       "Added support for destroying competitors' SEO (Enterprise only)",
       "Fixed bug where sites accidentally ranked on page 1",
@@ -34,7 +34,7 @@ const CHANGELOG: ChangelogEntry[] = [
     version: "v6.6.5",
     date: "2026-03-15",
     tag: "STABLE",
-    tagColor: "#ff6600",
+    tagColor: "#ffaa33",
     notes: [
       "Fixed issue where deindexing was too slow (now 3x faster)",
       "Added bulk URL removal API (removed the API instead)",
@@ -59,7 +59,7 @@ const CHANGELOG: ChangelogEntry[] = [
     version: "v6.6.3",
     date: "2026-02-01",
     tag: "BREAKING",
-    tagColor: "#ff0033",
+    tagColor: "#ff7a7a",
     notes: [
       "BREAKING: Renamed all functions to be less helpful",
       "Schema markup now outputs abstract poetry instead of JSON-LD",
@@ -81,36 +81,41 @@ export default function Changelog() {
       transition={{ duration: 0.4 }}
       style={{ marginBottom: "2rem" }}
     >
-      {/* Toggle header */}
-      <div
+      <button
+        type="button"
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
         style={{
+          width: "100%",
+          textAlign: "left",
+          fontFamily: "monospace",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           padding: "0.75rem 1rem",
-          border: "1px solid #00ff4122",
+          minHeight: "44px",
+          border: "1px solid #24cc52",
           background: "#00ff4108",
           cursor: "pointer",
           transition: "all 0.2s",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-          <span style={{ fontSize: "0.9rem" }}>&#x1F4CB;</span>
+          <span aria-hidden="true" style={{ fontSize: "0.9rem" }}>&#x1F4CB;</span>
           <div>
             <div
               style={{
-                fontSize: "0.7rem",
+                fontSize: "0.72rem",
                 letterSpacing: "2px",
-                color: "#00ff41cc",
+                color: "#00ff41",
               }}
             >
-              WHAT'S NEW IN v6.6.6
+              WHAT&apos;S NEW IN v6.6.6
             </div>
             <div
               style={{
-                fontSize: "0.5rem",
-                color: "#00ff4155",
+                fontSize: "0.62rem",
+                color: "#38d968",
                 letterSpacing: "1px",
               }}
             >
@@ -119,8 +124,9 @@ export default function Changelog() {
           </div>
         </div>
         <span
+          aria-hidden="true"
           style={{
-            color: "#00ff4166",
+            color: "#38d968",
             fontSize: "0.8rem",
             transform: open ? "rotate(180deg)" : "rotate(0)",
             transition: "transform 0.2s",
@@ -129,7 +135,7 @@ export default function Changelog() {
         >
           &#x25BC;
         </span>
-      </div>
+      </button>
 
       {/* Changelog body */}
       <AnimatePresence>
@@ -142,17 +148,24 @@ export default function Changelog() {
           >
             <div
               style={{
-                border: "1px solid #00ff4118",
+                border: "1px solid #24cc52",
                 borderTop: "none",
                 padding: "1rem",
               }}
             >
               {CHANGELOG.map((entry, i) => (
                 <div key={entry.version} style={{ marginBottom: i < CHANGELOG.length - 1 ? "1rem" : 0 }}>
-                  {/* Version header */}
-                  <div
+                  <button
+                    type="button"
+                    aria-expanded={expandedVersion === i}
                     onClick={() => setExpandedVersion(expandedVersion === i ? -1 : i)}
                     style={{
+                      width: "100%",
+                      textAlign: "left",
+                      background: "transparent",
+                      border: "1px solid #00ff4144",
+                      padding: "0.4rem 0.6rem",
+                      minHeight: "44px",
                       display: "flex",
                       alignItems: "center",
                       gap: "0.6rem",
@@ -162,18 +175,18 @@ export default function Changelog() {
                   >
                     <span
                       style={{
-                        fontSize: "0.72rem",
+                        fontSize: "0.75rem",
                         fontFamily: "monospace",
-                        color: "#00ff41cc",
+                        color: "#00ff41",
                       }}
                     >
                       {entry.version}
                     </span>
                     <span
                       style={{
-                        fontSize: "0.48rem",
+                        fontSize: "0.6rem",
                         padding: "0.15rem 0.4rem",
-                        border: `1px solid ${entry.tagColor}66`,
+                        border: `1px solid ${entry.tagColor}`,
                         color: entry.tagColor,
                         letterSpacing: "1px",
                       }}
@@ -182,13 +195,13 @@ export default function Changelog() {
                     </span>
                     <span
                       style={{
-                        fontSize: "0.5rem",
-                        color: "#00ff4144",
+                        fontSize: "0.62rem",
+                        color: "#38d968",
                       }}
                     >
                       {entry.date}
                     </span>
-                  </div>
+                  </button>
 
                   {/* Notes */}
                   <AnimatePresence>
@@ -206,10 +219,10 @@ export default function Changelog() {
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.15, delay: j * 0.04 }}
                             style={{
-                              fontSize: "0.62rem",
-                              color: "#00ff4188",
+                              fontSize: "0.68rem",
+                              color: "#38d968",
                               padding: "0.25rem 0 0.25rem 1rem",
-                              borderLeft: `1px solid ${entry.tagColor}33`,
+                              borderLeft: `1px solid ${entry.tagColor}`,
                               lineHeight: "1.5",
                             }}
                           >

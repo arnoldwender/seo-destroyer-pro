@@ -21,7 +21,9 @@ function generateCrateringData(points: number): number[] {
   return data;
 }
 
-/** Animated SVG line chart — impressions cratering to zero */
+const CHART_PADDING = { top: 10, right: 10, bottom: 25, left: 50 };
+
+/** Animated line chart — impressions cratering to zero */
 function CrateringChart() {
   const [data] = useState(() => generateCrateringData(30));
   const [visiblePoints, setVisiblePoints] = useState(0);
@@ -29,7 +31,6 @@ function CrateringChart() {
   const maxVal = Math.max(...data);
   const width = 600;
   const height = 160;
-  const padding = { top: 10, right: 10, bottom: 25, left: 50 };
 
   /* Animate points appearing one by one */
   useEffect(() => {
@@ -51,36 +52,36 @@ function CrateringChart() {
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, width, height);
 
-    const chartW = width - padding.left - padding.right;
-    const chartH = height - padding.top - padding.bottom;
+    const chartW = width - CHART_PADDING.left - CHART_PADDING.right;
+    const chartH = height - CHART_PADDING.top - CHART_PADDING.bottom;
 
     /* Grid lines */
-    ctx.strokeStyle = "#00ff4112";
+    ctx.strokeStyle = "#00ff4122";
     ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) {
-      const y = padding.top + (chartH / 4) * i;
+      const y = CHART_PADDING.top + (chartH / 4) * i;
       ctx.beginPath();
-      ctx.moveTo(padding.left, y);
-      ctx.lineTo(width - padding.right, y);
+      ctx.moveTo(CHART_PADDING.left, y);
+      ctx.lineTo(width - CHART_PADDING.right, y);
       ctx.stroke();
     }
 
     /* Y-axis labels */
-    ctx.fillStyle = "#00ff4144";
+    ctx.fillStyle = "#38d968";
     ctx.font = "9px monospace";
     ctx.textAlign = "right";
     for (let i = 0; i <= 4; i++) {
-      const y = padding.top + (chartH / 4) * i;
+      const y = CHART_PADDING.top + (chartH / 4) * i;
       const val = Math.round(maxVal * (1 - i / 4));
-      ctx.fillText(val >= 1000 ? `${(val / 1000).toFixed(0)}k` : String(val), padding.left - 6, y + 3);
+      ctx.fillText(val >= 1000 ? `${(val / 1000).toFixed(0)}k` : String(val), CHART_PADDING.left - 6, y + 3);
     }
 
     /* X-axis labels */
-    ctx.fillStyle = "#00ff4133";
+    ctx.fillStyle = "#38d968";
     ctx.textAlign = "center";
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
     months.forEach((m, i) => {
-      const x = padding.left + (chartW / (months.length - 1)) * i;
+      const x = CHART_PADDING.left + (chartW / (months.length - 1)) * i;
       ctx.fillText(m, x, height - 5);
     });
 
@@ -89,14 +90,14 @@ function CrateringChart() {
     /* Data line */
     const points = data.slice(0, visiblePoints);
     ctx.beginPath();
-    ctx.strokeStyle = "#ff0033";
+    ctx.strokeStyle = "#ff7a7a";
     ctx.lineWidth = 2;
-    ctx.shadowColor = "#ff003366";
+    ctx.shadowColor = "#ff7a7a66";
     ctx.shadowBlur = 8;
 
     points.forEach((val, i) => {
-      const x = padding.left + (chartW / (data.length - 1)) * i;
-      const y = padding.top + chartH - (val / maxVal) * chartH;
+      const x = CHART_PADDING.left + (chartW / (data.length - 1)) * i;
+      const y = CHART_PADDING.top + chartH - (val / maxVal) * chartH;
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     });
@@ -104,11 +105,11 @@ function CrateringChart() {
 
     /* Gradient fill under line */
     ctx.shadowBlur = 0;
-    const lastX = padding.left + (chartW / (data.length - 1)) * (points.length - 1);
-    ctx.lineTo(lastX, padding.top + chartH);
-    ctx.lineTo(padding.left, padding.top + chartH);
+    const lastX = CHART_PADDING.left + (chartW / (data.length - 1)) * (points.length - 1);
+    ctx.lineTo(lastX, CHART_PADDING.top + chartH);
+    ctx.lineTo(CHART_PADDING.left, CHART_PADDING.top + chartH);
     ctx.closePath();
-    const grad = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartH);
+    const grad = ctx.createLinearGradient(0, CHART_PADDING.top, 0, CHART_PADDING.top + chartH);
     grad.addColorStop(0, "#ff003322");
     grad.addColorStop(1, "#ff003305");
     ctx.fillStyle = grad;
@@ -152,9 +153,9 @@ function MetricCard({
     >
       <div
         style={{
-          fontSize: "0.5rem",
+          fontSize: "0.62rem",
           letterSpacing: "2px",
-          color: "#00ff4166",
+          color: "#38d968",
           marginBottom: "0.4rem",
         }}
       >
@@ -165,15 +166,14 @@ function MetricCard({
           fontSize: "1.3rem",
           fontFamily: "monospace",
           color,
-          textShadow: `0 0 8px ${color}44`,
         }}
       >
         {value}
       </div>
       <div
         style={{
-          fontSize: "0.5rem",
-          color: `${color}88`,
+          fontSize: "0.6rem",
+          color: "#d4d4d8",
           marginTop: "0.2rem",
         }}
       >
@@ -232,15 +232,15 @@ export default function SearchConsole() {
             style={{
               fontSize: "0.75rem",
               letterSpacing: "3px",
-              color: "#00ff41cc",
+              color: "#00ff41",
             }}
           >
             SEARCH CONSOLE DESTRUCTION
           </div>
           <div
             style={{
-              fontSize: "0.55rem",
-              color: "#00ff4155",
+              fontSize: "0.65rem",
+              color: "#38d968",
               letterSpacing: "2px",
             }}
           >
@@ -262,28 +262,28 @@ export default function SearchConsole() {
           label="TOTAL IMPRESSIONS"
           value="12"
           subtext="-99.99% vs prior period"
-          color="#ff0033"
+          color="#ff7a7a"
           delay={0.1}
         />
         <MetricCard
           label="AVG CTR"
           value="0.001%"
           subtext="Industry avg: 3.2%"
-          color="#ff6600"
+          color="#ffaa33"
           delay={0.2}
         />
         <MetricCard
           label="AVG POSITION"
           value="847"
           subtext="Page 85 of results"
-          color="#ff0033"
+          color="#ff7a7a"
           delay={0.3}
         />
         <MetricCard
           label="TOTAL CLICKS"
           value="0"
           subtext="Even bots won't click"
-          color="#ff6600"
+          color="#ffaa33"
           delay={0.4}
         />
       </div>
@@ -291,17 +291,17 @@ export default function SearchConsole() {
       {/* Impressions chart */}
       <div
         style={{
-          border: "1px solid #ff003322",
-          background: "#ff001108",
+          border: "1px solid #ff7a7a55",
+          background: "#0a0204",
           padding: "1rem",
           marginBottom: "1rem",
         }}
       >
         <div
           style={{
-            fontSize: "0.55rem",
+            fontSize: "0.62rem",
             letterSpacing: "2px",
-            color: "#ff003388",
+            color: "#ff8585",
             marginBottom: "0.75rem",
           }}
         >
@@ -313,9 +313,9 @@ export default function SearchConsole() {
       {/* Deindexing progress bar */}
       <div
         style={{
-          border: "1px solid #ff003322",
+          border: "1px solid #ff7a7a55",
           padding: "0.75rem 1rem",
-          background: "#ff001108",
+          background: "#0a0204",
         }}
       >
         <div
@@ -328,9 +328,9 @@ export default function SearchConsole() {
         >
           <div
             style={{
-              fontSize: "0.6rem",
+              fontSize: "0.65rem",
               letterSpacing: "2px",
-              color: "#ff003399",
+              color: "#ff8585",
             }}
           >
             DEINDEXING PROGRESS
@@ -339,8 +339,7 @@ export default function SearchConsole() {
             style={{
               fontSize: "0.85rem",
               fontFamily: "monospace",
-              color: "#ff0033",
-              textShadow: "0 0 8px #ff003344",
+              color: "#ff7a7a",
             }}
           >
             {deindexProgress}%
@@ -349,7 +348,7 @@ export default function SearchConsole() {
         <div
           style={{
             height: "6px",
-            background: "#ff003315",
+            background: "#ff003322",
             borderRadius: "3px",
             overflow: "hidden",
           }}
@@ -368,8 +367,8 @@ export default function SearchConsole() {
         </div>
         <div
           style={{
-            fontSize: "0.48rem",
-            color: "#ff003355",
+            fontSize: "0.6rem",
+            color: "#fca5a5",
             marginTop: "0.4rem",
             letterSpacing: "1px",
           }}
