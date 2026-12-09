@@ -8,7 +8,7 @@ Built by [Arnold Wender](https://arnoldwender.com)
 
 ---
 
-![Screenshot Placeholder](./screenshot.png)
+![SEO Destroyer Pro screenshot](./screenshot.png)
 
 ## What is this?
 
@@ -42,7 +42,6 @@ A parody SEO tool that "destroys" your website's SEO with absurd anti-recommenda
 | canvas-confetti | Confetti effects |
 | html2canvas | Certificate/share card generation |
 | Web Audio API | Sound effects |
-| Lucide React | Icons |
 
 ## Getting Started
 
@@ -59,6 +58,14 @@ npm run dev
 
 # Build for production
 npm run build
+```
+
+## Verification
+
+```bash
+npm run typecheck
+npm run lint
+npm test
 ```
 
 ## Live Demo

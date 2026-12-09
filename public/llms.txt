@@ -4,7 +4,7 @@
 
 ## Tech Stack
 - React 18, TypeScript, Vite, Tailwind CSS
-- Framer Motion, canvas-confetti, html2canvas, Web Audio API, Lucide React
+- Framer Motion, canvas-confetti, html2canvas, Web Audio API
 
 ## Key Files
 - src/App.tsx — Main application component with destruction logic
